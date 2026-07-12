@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chromatic Fluids</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <h1>Chromatic Fluids</h1>
+    <p class="subtitle">Match the target color by mixing R, G, and B.</p>
+
+    <div class="swatches">
+      <div class="swatch-block">
+        <span class="swatch-label">Target</span>
+        <div id="target-swatch" class="swatch"></div>
+      </div>
+      <div class="swatch-block">
+        <span class="swatch-label">Your mix</span>
+        <div id="player-swatch" class="swatch"></div>
+      </div>
+    </div>
+
+    <div class="sliders">
+      <div class="slider-row">
+        <label for="r-slider">R</label>
+        <input id="r-slider" type="range" min="0" max="255" value="128" />
+        <span id="r-value" class="slider-value">128</span>
+      </div>
+      <div class="slider-row">
+        <label for="g-slider">G</label>
+        <input id="g-slider" type="range" min="0" max="255" value="128" />
+        <span id="g-value" class="slider-value">128</span>
+      </div>
+      <div class="slider-row">
+        <label for="b-slider">B</label>
+        <input id="b-slider" type="range" min="0" max="255" value="128" />
+        <span id="b-value" class="slider-value">128</span>
+      </div>
+    </div>
+
+    <details id="live-similarity" class="live-similarity" open>
+      <summary>Live similarity</summary>
+      <div class="live-similarity-content">
+        <div class="meter">
+          <div class="meter-track"></div>
+          <div id="live-meter-mask" class="meter-mask"></div>
+          <div class="meter-tick" style="left: 70%"></div>
+          <div class="meter-tick" style="left: 94%"></div>
+        </div>
+        <div class="meter-landmarks">
+          <span id="landmark-off" class="landmark" data-tier="off">Off</span>
+          <span id="landmark-good" class="landmark" data-tier="good">Good</span>
+          <span id="landmark-perfect" class="landmark" data-tier="perfect">Perfect</span>
+        </div>
+        <div class="live-readout">
+          <span id="live-deltaE">ΔE --</span>
+          <span id="live-status" class="live-status"></span>
+        </div>
+      </div>
+    </details>
+
+    <div class="actions">
+      <button id="check-btn">Check Match</button>
+      <button id="randomize-btn">New Color</button>
+    </div>
+
+    <div id="result" class="result"></div>
+  </div>
+  <script src="color.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
