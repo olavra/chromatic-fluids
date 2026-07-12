@@ -2,6 +2,8 @@
 
 Chromatic Fluids is a browser game that tests how closely you can match a target color by eye.
 
+**Live demo:** https://chromatic-fluids.vercel.app/
+
 ## How it works
 
 - The app generates a random target color and shows it as a swatch alongside a "Your mix" swatch.
